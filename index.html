@@ -1,32 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Andrés Cerezo Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Cerezo — Graphic Design</title>
+<meta name="description" content="Andrés Cerezo — graphic designer in Malmö. Brand identity, editorial and exhibition design, art direction.">
+<link rel="preload" href="web_2026/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bebas Neue";src:url(web_2026/fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(web_2026/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(web_2026/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(web_2026/fonts/nunito-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(web_2026/fonts/nunito-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(web_2026/fonts/nunito-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
+/* VOICE  occasion: a designer's own site, loud but exact
+   IDEA   a printed type-specimen sheet / typewritten letter on a ruled grid (Weingart, Swiss posters, copy-art)
+   PICTURE the work itself: four projects as large numbered rows, plus a copy-art glitch strip
+   COLOUR paper #efebe3, ink #111, marker yellow #ffe14d, signal red #e5432b
+   TYPE   Bebas Neue display + IBM Plex Mono typewriter + Nunito Sans (his brand face)
+   LAYOUT black 1px rules make the grid; nav cells across the top, giant title left, letter + portrait right; phone stacks */
+:root{color-scheme:light;--paper:#efebe3;--ink:#111;--y:#ffe14d;--r:#e5432b;--line:1.5px solid var(--ink);--mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;--disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1440px;margin:0 auto;border-inline:var(--line);background:var(--paper)}
+.mono{font-family:var(--mono);font-size:14px;line-height:1.55}
+.hl{background:linear-gradient(transparent 12%,var(--y) 12%,var(--y) 88%,transparent 88%);padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.arr{font-family:var(--sans);font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <header class="cover">
-    <h1>Andrés Cerezo</h1>
-    <h2>Graphic Design Portfolio</h2>
-    <nav class="topnav">
-      <a href="about.html">About</a>
-      <a href="projects_FINAL.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+<div class="wrap">
 
-  <div class="home-links">
-    <div class="enter-row">
-      <span class="arrow">↓</span>
-      <span class="loop-text">ENTER THE LOOP</span>
-      <span class="arrow">↓</span>
+<style>
+.nav{display:grid;grid-template-columns:auto 1.4fr repeat(4,minmax(0,1fr)) 1.3fr;border-bottom:var(--line)}
+.nav>*{padding:14px 16px;border-right:var(--line);text-decoration:none;font:800 13px/1.25 var(--sans);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:flex-start;min-height:64px}
+.nav>*:last-child{border-right:0}
+.nav a:hover{background:var(--ink);color:var(--paper)}
+.nav .logo{padding:14px 18px;align-items:center}
+.nav .logo img{width:62px}
+.nav .avail{background:var(--y);justify-content:space-between;gap:10px}
+.nav .avail:hover{background:var(--ink);color:var(--y)}
+@media(max-width:900px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.nav .logo{grid-column:1/2}.nav .who{grid-column:2/5}.nav>a.l{border-top:var(--line);min-height:52px}.nav>a.l:nth-of-type(5){border-right:0}.nav .who{border-right:0}.nav .avail{grid-column:1/-1;border-top:var(--line);min-height:52px}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="ERZO — home"><img src="web_2026/img/erzo.png" alt="ERZO"></a>
+  <div class="who">Andrés Cerezo<br>Graphic designer</div>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#cv">CV</a>
+  <a class="l" href="#contact">Contact</a>
+  <a class="avail" href="#contact">Open to design work<span class="arr">↗</span></a>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-bottom:var(--line)}
+.hero .big{padding:clamp(18px,3vw,36px);border-right:var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.hero h1{font:400 clamp(72px,11.5vw,184px)/.84 var(--disp);margin:0;letter-spacing:-.005em}
+.hero .tags{display:flex;align-items:center;gap:10px;font:800 13px/1.3 var(--sans);text-transform:uppercase}
+.hero .tags i{width:12px;height:12px;background:var(--y);border:var(--line);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;border:var(--line);padding:12px 16px;font:800 13px/1 var(--sans);text-transform:uppercase;text-decoration:none;min-height:46px;width:max-content;max-width:100%}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.hero .side{display:grid;grid-template-rows:auto 1fr}
+.letter{padding:clamp(18px,2.4vw,30px);border-bottom:var(--line)}
+.letter .head{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px;color:#333}
+.letter p{margin:0 0 .9em}
+.portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);border-right:var(--line);min-height:260px}
+.portrait .cap{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--r);color:#fff}
+.portrait .cap strong{font:400 40px/.9 var(--disp)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .big{border-right:0;border-bottom:var(--line)}}
+</style>
+<section class="hero" id="top">
+  <div class="big">
+    <h1>Brand<br>identity,<br>editorial &amp;<br>art direction</h1>
+    <div>
+      <p class="tags"><i></i>Branding · Editorial · Exhibition · Campaigns</p>
+      <a class="btn" href="#work">View selected work <span class="arr">↓</span></a>
     </div>
-    <p class="social">
-      <a href="https://www.instagram.com/erzo_creative/" target="_blank">Instagram</a> · 
-      <a href="https://www.behance.net/dreserzoec00" target="_blank">Behance</a>
-    </p>
   </div>
+  <div class="side">
+    <div class="letter mono" id="about">
+      <div class="head"><span>Malmö, Sweden<br>2026</span><span>To<br>whoever needs<br>a designer</span></div>
+      <p>I develop <span class="hl">brand and visual identities</span> through graphic design and art direction, working across <span class="hl">branding, editorial and exhibition</span> projects.</p>
+      <p>I turn concept into <span class="hl">structured visual systems</span>, balancing typography, imagery and composition to build clear, functional communication.</p>
+      <p>Two degrees (Graphic and Product Design, EASD Castelló) and 7+ years in the graphic and ceramic industry.</p>
+      <p>— Andrés</p>
+    </div>
+    <div class="portrait">
+      <img src="web_2026/img/andres.webp" alt="Portrait of Andrés Cerezo" width="754" height="1000">
+      <div class="cap"><strong>Andrés<br>Cerezo</strong><span class="mono" style="color:#fff">Graphic designer<br>Spanish, based in Malmö</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border-bottom:var(--line);align-items:stretch}
+.strip>*{padding:18px 20px}
+.strip .yr{border-right:var(--line);writing-mode:vertical-rl;transform:rotate(180deg);font:800 14px/1 var(--sans);display:flex;align-items:center;justify-content:center;padding:16px 14px}
+.strip .say{font:800 clamp(18px,2.2vw,26px)/1.15 var(--sans);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.strip .glitch{border-left:var(--line);width:clamp(140px,30vw,420px);position:relative;overflow:hidden;padding:0;background:#f6f3ec}
+.glitch span{position:absolute;mix-blend-mode:multiply;filter:blur(.6px)}
+@media(max-width:600px){.strip{grid-template-columns:auto minmax(0,1fr)}.strip .glitch{grid-column:1/-1;width:auto;height:90px;border-left:0;border-top:var(--line)}}
+</style>
+<section class="strip" aria-label="Statement">
+  <div class="yr">(2026)</div>
+  <p class="say" style="margin:0">Concept first.<br>Then a system that holds it.<span class="arr">→</span></p>
+  <div class="glitch" id="glitch" aria-hidden="true"></div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,2.45fr);border-bottom:var(--line)}
+.work .label{padding:20px;border-right:var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:24px;font:800 14px/1.25 var(--sans);text-transform:uppercase}
+.work .label .down{font-size:28px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.25fr);border-bottom:var(--line);text-decoration:none;color:inherit;transition:background .2s}
+.row:last-child{border-bottom:0}
+.row .n{font:400 clamp(84px,9vw,150px)/.8 var(--disp);padding:18px 16px 10px;border-right:var(--line);min-width:1.6em}
+.row .txt{padding:18px 20px;border-right:var(--line);display:flex;flex-direction:column;gap:12px}
+.row h3{font:800 clamp(18px,1.6vw,22px)/1.15 var(--sans);text-transform:uppercase;margin:0}
+.row .disc{font:700 12.5px/1.35 var(--sans);text-transform:uppercase}
+.row .mono{font-size:13.5px}
+.row .go{margin-top:auto;font:800 13px/1 var(--sans);text-transform:uppercase;display:flex;justify-content:space-between}
+.row .pic{position:relative;overflow:hidden;background:var(--ink);min-height:250px}
+.row .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .6s}
+.row .pic img+img{opacity:0}
+.row:hover .pic img+img,.row:focus-visible .pic img+img{opacity:1}
+.row:hover .pic img{transform:scale(1.03)}
+.row.red{background:var(--r);color:#fff}
+.row.yel{background:var(--y)}
+.row:not(.red):not(.yel):hover{background:#e6e1d6}
+.row:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@media(max-width:1000px){.work{grid-template-columns:1fr}.work .label{border-right:0;border-bottom:var(--line);flex-direction:row;align-items:center}.work .label .down{display:none}}
+@media(max-width:720px){.row{grid-template-columns:auto minmax(0,1fr)}.row .txt{border-right:0}.row .pic{grid-column:1/-1;border-top:var(--line);aspect-ratio:1.41/1;min-height:0}}
+</style>
+<section class="work" id="work">
+  <div class="label">
+    <span>Selected<br>work</span>
+    <span class="down arr">↓</span>
+    <a href="https://www.behance.net/dreserzoec00" style="text-decoration:none">Full projects<br>on Behance <span class="arr">↗</span></a>
+  </div>
+  <div id="rows"></div>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-bottom:var(--line)}
+.cv .col{padding:clamp(18px,2.6vw,32px)}
+.cv .col+.col{border-left:var(--line)}
+.cv h2{font:400 clamp(56px,6vw,96px)/.85 var(--disp);margin:0 0 20px}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:12px 0;border-top:1px solid var(--ink)}
+.cv li b{font:800 14px/1.3 var(--sans);text-transform:uppercase}
+.cv li .yr{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.cv li .mono{grid-column:1/-1;font-size:13.5px}
+.svc{counter-reset:s}
+.svc li{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;font:800 clamp(16px,1.6vw,20px)/1.2 var(--sans);text-transform:uppercase;padding:14px 0}
+.svc li::before{counter-increment:s;content:"0" counter(s);font:500 14px var(--mono)}
+.svc li::after{content:"+";font-size:22px}
+.dl{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.dl .btn.fill{background:var(--ink);color:var(--paper)}
+.dl .btn.fill:hover{background:var(--y);color:var(--ink)}
+.langs{margin-top:22px}
+@media(max-width:860px){.cv{grid-template-columns:1fr}.cv .col+.col{border-left:0;border-top:var(--line)}}
+</style>
+<section class="cv" id="cv">
+  <div class="col">
+    <h2>Experience</h2>
+    <ul>
+      <li><b>Art Direction &amp; Video — KeraLase</b><span class="yr">2026</span><span class="mono">Freelance, Malmö. Photo and video for an aesthetic clinic’s Meta Ads campaigns, Swedish overlays, Reels / Stories / feed.</span></li>
+      <li><b>Graphic &amp; Product Designer — Grupo Halcón Cerámicas</b><span class="yr">2018–2023</span><span class="mono">Trilingual catalogues and trade fair materials for Cersaie across three brands. In R&amp;D: ceramic surface design, colour management.</span></li>
+      <li><b>Founder &amp; Art Director — Sinsanto</b><span class="yr">2018–now</span><span class="mono">Personal art &amp; fashion brand. Limited-edition apparel; collaboration with Lois Jeans.</span></li>
+      <li><b>Graphic Designer — Giocrishell S.L.</b><span class="yr">2014–2016</span><span class="mono">Corporate identity applications for the Carrefour supermarket chain.</span></li>
+      <li><b>Colour Management — Digit-S</b><span class="yr">2013–2014</span><span class="mono">Colour management for the ceramic industry.</span></li>
+    </ul>
+  </div>
+  <div class="col">
+    <h2>What I do</h2>
+    <ul class="svc">
+      <li><span>Brand &amp; visual identity</span></li>
+      <li><span>Editorial &amp; catalogue design</span></li>
+      <li><span>Exhibition &amp; event graphics</span></li>
+      <li><span>Art direction &amp; campaigns</span></li>
+    </ul>
+    <p class="mono langs">Adobe CC (expert) · AutoCAD · 3ds Max · HTML/JS<br>Spanish (native) · Catalan (advanced) · English (B1) · Swedish (beginner)<br>Higher Degrees in Graphic Design &amp; Product Design — EASD Castelló</p>
+    <div class="dl">
+      <a class="btn fill" href="web_2026/CV_ANDRES_CEREZO_2026.pdf">Download CV (PDF) <span class="arr">↓</span></a>
+      <a class="btn" href="web_2026/CV_PORTFOLIO_TEASER_01.pdf">Portfolio (PDF) <span class="arr">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}
+.foot>*{padding:clamp(18px,2.4vw,28px)}
+.foot .cta{background:var(--r);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:220px}
+.foot .cta strong{font:400 clamp(52px,6vw,92px)/.86 var(--disp)}
+.foot .cta:hover{background:var(--ink)}
+.foot .c{border-left:var(--line);display:flex;flex-direction:column;gap:10px}
+.foot .c b{font:800 13px/1.2 var(--sans);text-transform:uppercase;margin-bottom:6px}
+.foot .c a{text-decoration:none;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
+.foot .c a:hover{background:var(--y)}
+.small{border-top:var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 20px;font:700 12.5px/1.3 var(--sans);text-transform:uppercase}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}.foot .cta{grid-column:1/-1}.foot .c:nth-child(2){border-left:0;border-top:var(--line)}.foot .c:nth-child(3){border-top:var(--line)}}
+@media(max-width:480px){.foot{grid-template-columns:1fr}.foot .c{border-left:0;border-top:var(--line)}}
+</style>
+<footer id="contact">
+  <div class="foot">
+    <a class="cta" href="mailto:erzocreative@gmail.com"><strong>Let’s make<br>something<br>clear.</strong><span class="arr" style="font-size:28px">↗</span></a>
+    <div class="c">
+      <b>Write / call</b>
+      <a href="mailto:erzocreative@gmail.com">erzocreative@gmail.com</a>
+      <a href="tel:+46793445270">+46 793 445 270</a>
+      <span class="mono">Malmö, Sweden</span>
+    </div>
+    <div class="c">
+      <b>Follow</b>
+      <a href="https://www.behance.net/dreserzoec00">Behance — dreserzoec00</a>
+      <a href="https://www.instagram.com/erzo_creative/">Instagram — @erzo_creative</a>
+      <a href="https://www.erzocreative.com">erzocreative.com</a>
+    </div>
+  </div>
+  <div class="small"><span>© 2026 Andrés Cerezo · ERZO</span><a href="#top" style="text-decoration:none">Back to top <span class="arr">↑</span></a></div>
+</footer>
+
+</div>
+<script>
+{
+const P=[
+ {t:"Grupo Halcón",d:"Editorial / Catalogue design",c:"",img:["gh-1","gh-2"],u:"https://www.behance.net/gallery/255108747/GRUPO-HALCON-CERAMIC-CATALOGUE-DESIGN",
+  x:"Trilingual catalogues (ES/EN/FR) for Cersaie, unifying three ceramic brands. Layout systems, colour refinement and advanced retouching.",r:"IMPERIUM · MOOD · GEO"},
+ {t:"Faro — Boutique Hotel",d:"Naming / Brand identity",c:"red",img:["faro-1","faro-2"],u:"https://www.behance.net/gallery/218927115/FARO",
+  x:"Name and brand for a concept boutique hotel at the Faro de l’Albir lighthouse. Custom wave-like outline lettering, the lighthouse arch as frame.",r:"“A place to get lost”"},
+ {t:"JDDesign Days",d:"Event branding / Poster",c:"yel",img:["jdd-1","jdd-2"],u:"https://www.behance.net/gallery/217830471/JDD-Design-Days",
+  x:"Identity for the annual design event of EASD Castelló. A concertina A4 that works as poster and brochure, built through copy-art: photocopying, distortion, layering.",r:"Selected as the official campaign"},
+ {t:"Goya — The Hidden Truth",d:"Exhibition identity / Campaign",c:"",img:["goya-1","goya-2"],u:"https://www.behance.net/gallery/244286335/GOYA-BLACK-PAINTS",
+  x:"Concept campaign for a Museo del Prado exhibition revealing “the hidden truth” beneath Goya’s Black Paintings. Tenebrist imagery and cipher-like lettering in gold on black.",r:"Outdoor · triptych · banners"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+document.getElementById("rows").innerHTML=P.map((p,i)=>`<a class="row ${p.c}" href="${esc(p.u)}">
+ <span class="n">0${i+1}</span>
+ <div class="txt"><h3>${esc(p.t)}</h3><span class="disc">${esc(p.d)}</span><span class="mono">${esc(p.x)}</span><span class="mono"><span class="${p.c?"":"hl"}">${esc(p.r)}</span></span><span class="go">Full project on Behance <span class="arr">↗</span></span></div>
+<div class="pic"><img src="web_2026/img/${p.img[0]}.webp" alt="${esc(p.t)} — project image"><img src="web_2026/img/${p.img[1]}.webp" alt=""></div>
+</a>`).join("");
+/* copy-art strip: seeded colour blocks, like a misregistered photocopy */
+const g=document.getElementById("glitch");let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const cols=["#111","#111","#e5432b","#ffe14d","#2f6fd6","#3fae5a","#f08bb0"];let h="";
+for(let i=0;i<46;i++){const w=4+rnd()*34,x=rnd()*100,y=rnd()*100,hh=3+rnd()*22,c=cols[Math.floor(rnd()*cols.length)],o=.35+rnd()*.6;
+ h+=`<span style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${w.toFixed(1)}%;height:${hh.toFixed(1)}%;background:${c};opacity:${o.toFixed(2)}"></span>`}
+for(let i=0;i<9;i++){h+=`<span style="left:0;right:0;top:${(8+i*10.5).toFixed(1)}%;height:1px;background:#111;opacity:.25"></span>`}
+g.innerHTML=h;
+}
+</script>
 </body>
 </html>
