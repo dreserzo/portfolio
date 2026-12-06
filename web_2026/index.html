@@ -15,11 +15,11 @@
 @font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-800.woff2) format("woff2");font-weight:800;font-display:swap}
 /* VOICE  occasion: a designer's own site, loud but exact
    IDEA   a printed type-specimen sheet / typewritten letter on a ruled grid (Weingart, Swiss posters, copy-art)
-   PICTURE the work itself: four projects as large numbered rows, plus a copy-art glitch strip
-   COLOUR paper #efebe3, ink #111, marker yellow #ffe14d, signal red #e5432b
+   PICTURE the work itself: four projects as large numbered rows
+   COLOUR paper #efebe3, ink #111, marker yellow #ffe14d
    TYPE   Bebas Neue display + IBM Plex Mono typewriter + Nunito Sans (his brand face)
    LAYOUT black 1px rules make the grid; nav cells across the top, giant title left, letter + portrait right; phone stacks */
-:root{color-scheme:light;--paper:#efebe3;--ink:#111;--y:#ffe14d;--r:#e5432b;--line:1.5px solid var(--ink);--mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;--disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:"Nunito Sans",system-ui,sans-serif}
+:root{color-scheme:light;--paper:#efebe3;--ink:#111;--y:#ffe14d;--line:1.5px solid var(--ink);--mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;--disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:"Nunito Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
@@ -68,11 +68,9 @@ img{max-width:100%;display:block}
 .letter{padding:clamp(18px,2.4vw,30px);border-bottom:var(--line)}
 .letter .head{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px;color:#333}
 .letter p{margin:0 0 .9em}
-.portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);border-right:var(--line);min-height:260px}
-.portrait .cap{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--r);color:#fff}
-.portrait .cap strong{font:400 40px/.9 var(--disp)}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .big{border-right:0;border-bottom:var(--line)}}
+.portrait{position:relative;min-height:320px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:grayscale(1) contrast(1.05)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .big{border-right:0;border-bottom:var(--line)}.portrait{min-height:440px}}
 </style>
 <section class="hero" id="top">
   <div class="big">
@@ -85,60 +83,51 @@ img{max-width:100%;display:block}
   <div class="side">
     <div class="letter mono" id="about">
       <div class="head"><span>Malmö, Sweden<br>2026</span><span>Hi,<br>I’m Andrés</span></div>
-      <p>I’m a graphic designer. I’ve worked on <span class="hl">ceramic catalogues</span>, <span class="hl">brand identities</span> and <span class="hl">event posters</span>.</p>
+      <p>I’m a graphic designer. I’ve worked on ceramic catalogues, brand identities and event posters.</p>
       <p>I studied Graphic Design and Product Design at EASD Castelló, and worked for five years at Grupo Halcón Cerámicas.</p>
     </div>
     <div class="portrait">
       <img src="img/andres.webp" alt="Portrait of Andrés Cerezo" width="754" height="1000">
-      <div class="cap"><strong>Andrés<br>Cerezo</strong><span class="mono" style="color:#fff">Graphic designer<br>Spanish, based in Malmö</span></div>
     </div>
   </div>
 </section>
 
 <style>
-.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border-bottom:var(--line);align-items:stretch}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr);border-bottom:var(--line);align-items:stretch}
 .strip>*{padding:18px 20px}
 .strip .yr{border-right:var(--line);writing-mode:vertical-rl;transform:rotate(180deg);font:800 14px/1 var(--sans);display:flex;align-items:center;justify-content:center;padding:16px 14px}
 .strip .say{font:800 clamp(18px,2.2vw,26px)/1.15 var(--sans);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.strip .glitch{border-left:var(--line);width:clamp(140px,30vw,420px);position:relative;overflow:hidden;padding:0;background:#f6f3ec}
-.glitch span{position:absolute;mix-blend-mode:multiply;filter:blur(.6px)}
-@media(max-width:600px){.strip{grid-template-columns:auto minmax(0,1fr)}.strip .glitch{grid-column:1/-1;width:auto;height:90px;border-left:0;border-top:var(--line)}}
 </style>
 <section class="strip" aria-label="Statement">
   <div class="yr">(2026)</div>
   <p class="say" style="margin:0">From Spain<br>to Malmö.<span class="arr">→</span></p>
-  <div class="glitch" id="glitch" aria-hidden="true"></div>
 </section>
 
 <style>
-.work{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,2.45fr);border-bottom:var(--line)}
-.work .label{padding:20px;border-right:var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:24px;font:800 14px/1.25 var(--sans);text-transform:uppercase}
-.work .label .down{font-size:28px}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.25fr);border-bottom:var(--line);text-decoration:none;color:inherit;transition:background .2s}
+.work{border-bottom:var(--line)}
+.work .label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:14px 20px;border-bottom:var(--line);font:800 14px/1.25 var(--sans);text-transform:uppercase}
+.work .label a{text-decoration:none}
+.work .label a:hover{background:var(--y)}
+.row{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,3fr);border-bottom:var(--line);text-decoration:none;color:inherit}
 .row:last-child{border-bottom:0}
-.row .n{font:400 clamp(84px,9vw,150px)/.8 var(--disp);padding:18px 16px 10px;border-right:var(--line);min-width:1.6em}
-.row .txt{padding:18px 20px;border-right:var(--line);display:flex;flex-direction:column;gap:12px}
+.row .n{font:400 clamp(56px,5.5vw,88px)/.8 var(--disp);margin-bottom:6px}
+.row .txt{padding:18px 20px;border-right:var(--line);display:flex;flex-direction:column;gap:12px;transition:background .2s}
 .row h3{font:800 clamp(18px,1.6vw,22px)/1.15 var(--sans);text-transform:uppercase;margin:0}
 .row .disc{font:700 12.5px/1.35 var(--sans);text-transform:uppercase}
 .row .mono{font-size:13.5px}
 .row .go{margin-top:auto;font:800 13px/1 var(--sans);text-transform:uppercase;display:flex;justify-content:space-between}
-.row .pic{position:relative;overflow:hidden;background:var(--ink);min-height:250px}
-.row .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .6s}
-.row .pic img+img{opacity:0}
-.row:hover .pic img+img,.row:focus-visible .pic img+img{opacity:1}
-.row:hover .pic img{transform:scale(1.03)}
-.row.red{background:var(--r);color:#fff}
-.row.yel{background:var(--y)}
-.row:not(.red):not(.yel):hover{background:#e6e1d6}
+.row .pic{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--ink);align-content:start}
+.row .pic img{width:100%;aspect-ratio:1.414/1;object-fit:cover}
+.row.yel .txt{background:var(--y)}
+.row:not(.yel):hover .txt{background:#e6e1d6}
 .row:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-@media(max-width:1000px){.work{grid-template-columns:1fr}.work .label{border-right:0;border-bottom:var(--line);flex-direction:row;align-items:center}.work .label .down{display:none}}
-@media(max-width:720px){.row{grid-template-columns:auto minmax(0,1fr)}.row .txt{border-right:0}.row .pic{grid-column:1/-1;border-top:var(--line);aspect-ratio:1.41/1;min-height:0}}
+@media(max-width:900px){.row{grid-template-columns:1fr}.row .txt{border-right:0;border-bottom:var(--line)}}
+@media(max-width:600px){.row .pic{grid-template-columns:1fr}}
 </style>
 <section class="work" id="work">
   <div class="label">
-    <span>Selected<br>work</span>
-    <span class="down arr">↓</span>
-    <a href="https://www.behance.net/dreserzoec00" style="text-decoration:none">Full projects<br>on Behance <span class="arr">↗</span></a>
+    <span>Selected work</span>
+    <a href="https://www.behance.net/dreserzoec00">Full projects on Behance <span class="arr">↗</span></a>
   </div>
   <div id="rows"></div>
 </section>
@@ -154,9 +143,8 @@ img{max-width:100%;display:block}
 .cv li .yr{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
 .cv li .mono{grid-column:1/-1;font-size:13.5px}
 .svc{counter-reset:s}
-.svc li{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;font:800 clamp(16px,1.6vw,20px)/1.2 var(--sans);text-transform:uppercase;padding:14px 0}
+.svc li{grid-template-columns:auto minmax(0,1fr);align-items:center;font:800 clamp(16px,1.6vw,20px)/1.2 var(--sans);text-transform:uppercase;padding:14px 0}
 .svc li::before{counter-increment:s;content:"0" counter(s);font:500 14px var(--mono)}
-.svc li::after{content:"+";font-size:22px}
 .dl{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
 .dl .btn.fill{background:var(--ink);color:var(--paper)}
 .dl .btn.fill:hover{background:var(--y);color:var(--ink)}
@@ -193,9 +181,9 @@ img{max-width:100%;display:block}
 <style>
 .foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}
 .foot>*{padding:clamp(18px,2.4vw,28px)}
-.foot .cta{background:var(--r);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:220px}
+.foot .cta{background:var(--y);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:220px}
 .foot .cta strong{font:400 clamp(52px,6vw,92px)/.86 var(--disp)}
-.foot .cta:hover{background:var(--ink)}
+.foot .cta:hover{background:var(--ink);color:var(--y)}
 .foot .c{border-left:var(--line);display:flex;flex-direction:column;gap:10px}
 .foot .c b{font:800 13px/1.2 var(--sans);text-transform:uppercase;margin-bottom:6px}
 .foot .c a{text-decoration:none;font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
@@ -229,7 +217,7 @@ img{max-width:100%;display:block}
 const P=[
  {t:"Grupo Halcón",d:"Editorial / Catalogue design",c:"",img:["gh-1","gh-2"],u:"https://www.behance.net/gallery/255108747/GRUPO-HALCON-CERAMIC-CATALOGUE-DESIGN",
   x:"Catalogues in Spanish, English and French for the Cersaie fair, for the group’s three ceramic brands. Layout, colour and retouching.",r:"IMPERIUM · MOOD · GEO"},
- {t:"Faro — Boutique Hotel",d:"Naming / Brand identity",c:"red",img:["faro-1","faro-2"],u:"https://www.behance.net/gallery/218927115/FARO",
+ {t:"Faro — Boutique Hotel",d:"Naming / Brand identity",c:"",img:["faro-1","faro-2"],u:"https://www.behance.net/gallery/218927115/FARO",
   x:"Concept project. Name and identity for a boutique hotel at the Faro de l’Albir lighthouse, with custom outline lettering and the lighthouse arch as a frame.",r:"“A place to get lost”"},
  {t:"JDDesign Days",d:"Event branding / Poster",c:"yel",img:["jdd-1","jdd-2"],u:"https://www.behance.net/gallery/217830471/JDD-Design-Days",
   x:"Poster for the yearly design event at EASD Castelló. A folded A4 that works as poster and brochure, made with photocopies, distortion and layering.",r:"Selected as the official campaign"},
@@ -238,17 +226,9 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 document.getElementById("rows").innerHTML=P.map((p,i)=>`<a class="row ${p.c}" href="${esc(p.u)}">
- <span class="n">0${i+1}</span>
- <div class="txt"><h3>${esc(p.t)}</h3><span class="disc">${esc(p.d)}</span><span class="mono">${esc(p.x)}</span><span class="mono"><span class="${p.c?"":"hl"}">${esc(p.r)}</span></span><span class="go">Full project on Behance <span class="arr">↗</span></span></div>
+ <div class="txt"><span class="n">0${i+1}</span><h3>${esc(p.t)}</h3><span class="disc">${esc(p.d)}</span><span class="mono">${esc(p.x)}</span><span class="mono">${esc(p.r)}</span><span class="go">Full project on Behance <span class="arr">↗</span></span></div>
 <div class="pic"><img src="img/${p.img[0]}.webp" alt="${esc(p.t)} — project image"><img src="img/${p.img[1]}.webp" alt=""></div>
 </a>`).join("");
-/* copy-art strip: seeded colour blocks, like a misregistered photocopy */
-const g=document.getElementById("glitch");let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-const cols=["#111","#111","#e5432b","#ffe14d","#2f6fd6","#3fae5a","#f08bb0"];let h="";
-for(let i=0;i<46;i++){const w=4+rnd()*34,x=rnd()*100,y=rnd()*100,hh=3+rnd()*22,c=cols[Math.floor(rnd()*cols.length)],o=.35+rnd()*.6;
- h+=`<span style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${w.toFixed(1)}%;height:${hh.toFixed(1)}%;background:${c};opacity:${o.toFixed(2)}"></span>`}
-for(let i=0;i<9;i++){h+=`<span style="left:0;right:0;top:${(8+i*10.5).toFixed(1)}%;height:1px;background:#111;opacity:.25"></span>`}
-g.innerHTML=h;
 }
 </script>
 </body>
